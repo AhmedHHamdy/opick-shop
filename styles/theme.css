@@ -1,0 +1,285 @@
+/* Palette and design values: available shades, sizes, and typography. */
+@theme {
+  /* --font-sans: var(--font-ibm), Arial, Helvetica, sans-serif; */
+
+  /* Colors */
+  --color-color: #00000033;
+  --color-error-10: #912018;
+  --color-error-25: #fffbfa;
+  --color-error-50: #fef3f2;
+  --color-error-100: #fee4e2;
+  --color-error-200: #fecdca;
+  --color-error-300: #fda29b;
+  --color-error-400: #f97066;
+  --color-error-500: #f04438;
+  --color-error-600: #d92d20;
+  --color-error-700: #b42318;
+
+  --color-info-25: #f5faff;
+  --color-info-50: #eff8ff;
+  --color-info-100: #d1e9ff;
+  --color-info-200: #b2ddff;
+  --color-info-300: #84caff;
+  --color-info-400: #53b1fd;
+  --color-info-500: #2e90fa;
+  --color-info-600: #1570ef;
+  --color-info-700: #175cd3;
+  --color-info-800: #1849a9;
+
+  --color-neutral-10: #f9fafb;
+  --color-neutral-25: #f2f2f2;
+  --color-neutral-50: #e7e5e5;
+  --color-neutral-100: #cdcbcb;
+  --color-neutral-200: #b5b1b1;
+  --color-neutral-300: #9d9595;
+  --color-neutral-400: #867a7a;
+  --color-neutral-500: #6b6161;
+  --color-neutral-600: #514949;
+  --color-neutral-700: #363030;
+  --color-neutral-800: #1b1919;
+  --color-neutral-900: #110f0f;
+  --color-neutral-white: #ffffff;
+
+  --color-success-25: #f6fef9;
+  --color-success-50: #ecfdf3;
+  --color-success-100: #dcfae6;
+  --color-success-200: #abefc6;
+  --color-success-300: #75e0a7;
+  --color-success-400: #47cd89;
+  --color-success-500: #17b26a;
+  --color-success-600: #079455;
+  --color-success-700: #067647;
+  --color-success-800: #085d3a;
+
+  /* Opick brand palette — from the brand guide: #282134 · #F6F3FF · #FFB901 · #371B62 */
+  --color-ink: #282134;
+  --color-ink-950: #140f1d;
+  --color-lilac: #f6f3ff;
+  --color-lilac-200: #e7defc;
+  --color-lilac-300: #d3c6f5;
+  --color-gold: #ffb901;
+  --color-gold-300: #ffd25c;
+  --color-gold-600: #e0a000;
+  --color-plum: #371b62;
+  --color-plum-950: #1b0d33;
+  --color-plum-900: #241143;
+  --color-plum-700: #4a2a80;
+  --color-plum-500: #6c4bab;
+
+  /* Primary scale (plum) used by the shadcn roles below */
+  --color-primary-25: #fbfaff;
+  --color-primary-30: #f6f3ff;
+  --color-primary-50: #efeafc;
+  --color-primary-100: #e1d7f8;
+  --color-primary-200: #c4b1ef;
+  --color-primary-300: #a387e2;
+  --color-primary-400: #7f5ccb;
+  --color-primary-500: #5e3a9c;
+  --color-primary-600: #371b62;
+  --color-primary-700: #2c154f;
+  --color-primary-800: #21103c;
+  --color-primary-900: #170b29;
+
+  --color-warning-10: #93370d;
+  --color-warning-25: #fffcf5;
+  --color-warning-50: #fffaeb;
+  --color-warning-100: #fef0c7;
+  --color-warning-200: #fedf89;
+  --color-warning-300: #fec84b;
+  --color-warning-400: #fdb022;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+
+  /* Custom Spacing not in default Tailwind scale */
+  --spacing-100: 100px;
+  --spacing-120: 120px;
+
+  /* Container max-widths */
+  --container-modal: 35rem; /* 560px */
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Typography — Arabic-optimized line heights */
+  --leading-arabic-tight: 1.4;
+  --leading-arabic-normal: 1.7;
+  --leading-arabic-relaxed: 2;
+
+  /* Typography Scale — IBM Plex Sans Arabic */
+
+  /* Headings */
+  --text-heading-56: 56px;
+  --text-heading-56--line-height: 64px;
+
+  --text-heading-48: 48px;
+  --text-heading-48--line-height: 56px;
+
+  --text-heading-40: 40px;
+  --text-heading-40--line-height: 48px;
+
+  --text-heading-36: 36px;
+  --text-heading-36--line-height: 44px;
+
+  --text-heading-32: 32px;
+  --text-heading-32--line-height: 40px;
+
+  --text-heading-28: 28px;
+  --text-heading-28--line-height: 36px;
+
+  /* Subtitles */
+  --text-subtitle-24: 24px;
+  --text-subtitle-24--line-height: 32px;
+
+  --text-subtitle-20: 20px;
+  --text-subtitle-20--line-height: 28px;
+
+  --text-subtitle-18: 18px;
+  --text-subtitle-18--line-height: 26px;
+
+  --text-subtitle-16: 16px;
+  --text-subtitle-16--line-height: 24px;
+
+  --text-subtitle-14: 14px;
+  --text-subtitle-14--line-height: 20px;
+
+  /* Body */
+  --text-body-12: 12px;
+  --text-body-12--line-height: 16px;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+
+  /* animation */
+  --animate-loader-in: loader-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-loader-pulse: loader-pulse 2s ease-in-out 0.4s infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Map component roles to Tailwind utilities such as bg-primary. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Latin fonts first; Arabic glyphs fall through to Alexandria */
+  --font-sans: var(--font-poppins), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), var(--font-alexandria), Impact, sans-serif;
+  --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: calc(var(--radius) * 1.2);
+  --radius-xl: calc(var(--radius) * 1.6);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light theme: assign palette shades to shadcn component roles. */
+:root {
+  --background: var(--color-lilac);
+  --foreground: var(--color-ink);
+  --card: var(--color-neutral-white);
+  --card-foreground: var(--color-neutral-900);
+  --popover: var(--color-neutral-white);
+  --popover-foreground: var(--color-neutral-900);
+  --primary: var(--color-primary-600);
+  --primary-foreground: var(--color-neutral-white);
+  --secondary: var(--color-gold);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-neutral-10);
+  --muted-foreground: var(--color-neutral-500);
+  --accent: var(--color-primary-100);
+  --accent-foreground: var(--color-primary-900);
+  --destructive: var(--color-error-600);
+  --border: var(--color-neutral-100);
+  --input: var(--color-neutral-200);
+  --ring: var(--color-gold);
+  --chart-1: var(--color-primary-600);
+  --chart-2: var(--color-info-600);
+  --chart-3: var(--color-success-600);
+  --chart-4: var(--color-warning-600);
+  --chart-5: var(--color-error-600);
+  --radius: 0.625rem;
+  --sidebar: var(--color-neutral-10);
+  --sidebar-foreground: var(--color-neutral-900);
+  --sidebar-primary: var(--color-primary-600);
+  --sidebar-primary-foreground: var(--color-neutral-white);
+  --sidebar-accent: var(--color-primary-100);
+  --sidebar-accent-foreground: var(--color-primary-900);
+  --sidebar-border: var(--color-neutral-100);
+  --sidebar-ring: var(--color-primary-600);
+}
+
+/* Dark theme: override the same roles when <html> has class="dark". */
+.dark {
+  --background: var(--color-neutral-900);
+  --foreground: var(--color-neutral-white);
+  --card: var(--color-neutral-800);
+  --card-foreground: var(--color-neutral-white);
+  --popover: var(--color-neutral-800);
+  --popover-foreground: var(--color-neutral-white);
+  --primary: var(--color-primary-300);
+  --primary-foreground: var(--color-primary-900);
+  --secondary: var(--color-primary-800);
+  --secondary-foreground: var(--color-primary-100);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-200);
+  --accent: var(--color-primary-800);
+  --accent-foreground: var(--color-primary-100);
+  --destructive: var(--color-error-400);
+  --border: var(--color-neutral-700);
+  --input: var(--color-neutral-600);
+  --ring: var(--color-primary-300);
+  --chart-1: var(--color-primary-300);
+  --chart-2: var(--color-info-400);
+  --chart-3: var(--color-success-400);
+  --chart-4: var(--color-warning-400);
+  --chart-5: var(--color-error-400);
+  --sidebar: var(--color-neutral-800);
+  --sidebar-foreground: var(--color-neutral-white);
+  --sidebar-primary: var(--color-primary-300);
+  --sidebar-primary-foreground: var(--color-primary-900);
+  --sidebar-accent: var(--color-primary-800);
+  --sidebar-accent-foreground: var(--color-primary-100);
+  --sidebar-border: var(--color-neutral-700);
+  --sidebar-ring: var(--color-primary-300);
+}

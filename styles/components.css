@@ -1,0 +1,76 @@
+.container {
+  width: 100% !important;
+  max-width: 1310px !important;
+  margin: 0 auto;
+  padding-inline: 15px !important;
+}
+
+.default-section {
+  padding-block: 12px;
+}
+
+@media (min-width: 768px) {
+  .default-section {
+    padding-block: 32px;
+  }
+}
+
+/* Brand polka dots (gold + plum), as on the Opick bags and cards */
+@utility bg-polka {
+  background-image:
+    radial-gradient(circle, var(--color-gold) 1.6px, transparent 2px),
+    radial-gradient(circle, var(--color-plum) 1.6px, transparent 2px);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    14px 14px;
+}
+
+@utility bg-polka-soft {
+  background-image:
+    radial-gradient(circle, rgb(255 185 1 / 0.22) 1.4px, transparent 1.8px),
+    radial-gradient(circle, rgb(246 243 255 / 0.1) 1.4px, transparent 1.8px);
+  background-size: 34px 34px;
+  background-position:
+    0 0,
+    17px 17px;
+}
+
+/* Grain overlay for large dark surfaces */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Hollow display text, used for the giant footer wordmark */
+@utility text-outline {
+  -webkit-text-stroke: 1.5px rgb(246 243 255 / 0.2);
+  color: transparent;
+}
+
+/* Anton has no Arabic glyphs and only one weight. In Arabic, set display type in
+   Alexandria at a heavy weight, give it room for dots and descenders, and drop
+   letter-spacing, which breaks joined letters. */
+:lang(ar) .font-display {
+  font-family: var(--font-alexandria), sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+:lang(ar) [class*='tracking-'] {
+  letter-spacing: 0;
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

@@ -1,0 +1,57 @@
+/* Always reserve scrollbar space — prevents layout shift when scrollbar appears/disappears */
+html {
+  scrollbar-gutter: stable;
+  /* overflow-y: scroll always requests a scrollbar, even on short pages. If you only want it when content overflows, use auto instead. */
+  /* overflow-y: scroll; */
+}
+
+body {
+  /* font-family: var(--font-sans), Arial, Helvetica, sans-serif; */
+  /* @apply bg-background text-foreground; */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Heading scale — Arabic-optimized line heights */
+  h1 {
+    @apply text-4xl font-bold;
+    line-height: var(--leading-arabic-tight);
+  }
+  h2 {
+    @apply text-3xl font-bold;
+    line-height: var(--leading-arabic-tight);
+  }
+  h3 {
+    @apply text-2xl font-semibold;
+    line-height: var(--leading-arabic-normal);
+  }
+  h4 {
+    @apply text-xl font-semibold;
+    line-height: var(--leading-arabic-normal);
+  }
+  h5 {
+    @apply text-lg font-medium;
+    line-height: var(--leading-arabic-normal);
+  }
+  h6 {
+    @apply text-base font-medium;
+    line-height: var(--leading-arabic-normal);
+  }
+
+  p,
+  li {
+    line-height: var(--leading-arabic-normal);
+  }
+}

@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@import './theme.css';
+@import './animations.css';
+@import './base.css';
+@import './components.css';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* content-visibility: auto is the performance-focused option, useful for large sections farther down a page: */
+/* @utility content-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+} */
