@@ -29,9 +29,6 @@ export async function HowItWorks() {
             >
               <MaskedLines lines={[{ text: t('title') }]} />
             </h2>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-md text-lg text-ink/65">{t('lead')}</p>
-            </Reveal>
           </div>
         </div>
 

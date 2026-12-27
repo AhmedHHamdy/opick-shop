@@ -1,6 +1,6 @@
 # Opick — landing page
 
-Opick is a personal shopping service in Saudi Arabia: the customer sends a product link from a store
+Opick is a personal shopping service in Sudan: the customer sends a product link from a store
 (Amazon, noon, SHEIN, Sephora, iHerb…), Opick buys it, repacks it in Opick packaging and delivers it.
 
 This repo is the landing page. It's built on our Next.js template (Next 16, next-intl, Tailwind 4, NextAuth),

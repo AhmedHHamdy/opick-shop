@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Opick — Shop the world, delivered in Saudi Arabia",
-    "description": "Send Opick a link from Amazon, SHEIN, noon, Sephora, iHerb and more. We buy it for you, wrap it in Opick packaging and deliver it to your door across Saudi Arabia."
+    "title": "Opick — Shop the world, delivered to your door in Sudan",
+    "description": "Send Opick a link from Amazon, SHEIN, noon, Sephora, iHerb and more. We buy it for you, wrap it in Opick packaging and deliver it to your door in Sudan."
   },
   "Nav": {
     "how": "How it works",
@@ -15,11 +15,11 @@
     "home": "Opick home"
   },
   "Hero": {
-    "eyebrow": "Global shopping, delivered across Saudi Arabia",
+    "eyebrow": "Global shopping, delivered to all safe cities in Sudan",
     "line1": "Shop the world.",
     "line2": "We bring it",
     "line3": "home.",
-    "lead": "Found something you love on Amazon, SHEIN, Sephora or iHerb? Send us the link. We buy it, wrap it in Opick packaging and deliver it to your door.",
+    "lead": "Want to order from a global store? Paste the product link in the box below, complete your order, and it arrives at your door.",
     "secondary": "See how it works",
     "badge": "Wrapped by Opick · Delivered with care ·",
     "worksWith": "Works with",
@@ -41,16 +41,15 @@
     "tagline": "One link · Any store · Your door"
   },
   "Statement": {
-    "text": "You pick it. We buy it, wrap it in Opick and bring it to your door. No foreign cards, no shipping headaches, no guesswork."
+    "text": "You pick it. We buy it and bring it to your door in special, signature Opick packaging. No foreign cards, no shipping headaches, no guesswork."
   },
   "How": {
     "kicker": "How it works",
     "title": "From link to doorstep in four steps.",
-    "lead": "No accounts on foreign sites. No international cards. Just a link.",
     "steps": {
       "pick": {
         "title": "Pick",
-        "body": "Browse your favourite store as usual and choose the product, size and colour you want."
+        "body": "Browse your favourite store as usual and choose the product you want, with its size and colour if it has them."
       },
       "paste": {
         "title": "Paste",
@@ -62,7 +61,7 @@
       },
       "deliver": {
         "title": "Delivered",
-        "body": "Your order arrives at your door anywhere in Saudi Arabia, ready to unbox or give as a gift."
+        "body": "Your order arrives at your door anywhere in Sudan, ready to unbox or give as a gift."
       }
     }
   },
@@ -87,20 +86,21 @@
       "wellness": "Wellness"
     },
     "anyTitle": "Don't see your store?",
-    "anyBody": "Send us the link anyway. If it ships, we can probably get it.",
-    "anyCta": "Send a link"
+    "anyBody": "Contact customer service and send the link. We can probably get it for you.",
+    "anyCta": "Send the link",
+    "anyMessage": "Hi Opick! I have an order or a question about a product from a store that isn't listed on your site. Product link: "
   },
   "Packaging": {
     "kicker": "Packaging",
     "title": "Every order, wrapped in Opick.",
     "lead": "Whatever the store, your order arrives looking like a gift.",
     "items": {
-      "tote": { "title": "Clothing tote", "body": "A reusable purple tote for fashion orders." },
-      "beauty": { "title": "Beauty bag", "body": "Lavender polka-dot bags for skincare and makeup." },
-      "electronics": { "title": "Electronics bag", "body": "Sturdy gold bags for gadgets and accessories." },
-      "holder": { "title": "Card holder", "body": "A branded folder for your receipt and order details." },
-      "platforms": { "title": "Platforms card", "body": "A thank-you card listing every store we shop from." },
-      "business": { "title": "Business card", "body": "Scan the QR code to order again in seconds." }
+      "tote": { "title": "Clothing tote", "body": "A fabric tote for clothing and personal items, yours to reuse." },
+      "beauty": {
+        "title": "Beauty bag",
+        "body": "Arrives with your skincare, makeup and perfume, an expression of your femininity."
+      },
+      "electronics": { "title": "Electronics bag", "body": "Carries all your electronics and accessories." }
     }
   },
   "Why": {
@@ -110,18 +110,18 @@
       "stores": {
         "stat": "12+",
         "title": "Global stores",
-        "body": "From marketplaces to Saudi beauty houses, all in one place."
+        "body": "From global stores to Sudanese beauty houses, all in one place."
       },
       "link": {
         "stat": "1",
         "title": "Link is all it takes",
-        "body": "Copy, paste, done. We handle checkout and shipping."
+        "body": "Copy the product link, paste it and your order is in. We take care of shipping and delivery."
       },
       "price": { "stat": "0", "title": "Surprises", "body": "We confirm the full price with you before we buy." },
       "wrap": {
         "stat": "100%",
         "title": "Opick packaging",
-        "body": "Every order is repacked in our branded bags and boxes."
+        "body": "Every order is repacked in signature Opick packaging."
       }
     }
   },
@@ -129,9 +129,9 @@
     "kicker": "FAQ",
     "title": "Questions, answered.",
     "items": {
-      "what": {
-        "q": "What is Opick?",
-        "a": "Opick is a personal shopping service. You send us a link from an online store, we buy the product for you, repack it in Opick packaging and deliver it to you in Saudi Arabia."
+      "why": {
+        "q": "Why choose Opick?",
+        "a": "Because we do delivery differently: original products from global stores and brands, 100% guaranteed. Enjoy the world's shopping from inside Sudan, with ease. All you do is order. We receive it and bring it to your door."
       },
       "stores": {
         "q": "Which stores can I order from?",
@@ -147,7 +147,7 @@
       },
       "where": {
         "q": "Where do you deliver?",
-        "a": "We deliver across Saudi Arabia. We'll confirm the expected delivery time for your city when we confirm your order."
+        "a": "We deliver to all safe cities in Sudan. We'll confirm the expected delivery time for your city when we confirm your order."
       }
     }
   },

@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: 'Opick',
       title: t('title'),
       description: t('description'),
-      locale: locale === 'ar' ? 'ar_SA' : 'en_US',
+      locale: locale === 'ar' ? 'ar_SD' : 'en_US',
       images: [{ url: '/images/packaging.jpg', width: 1271, height: 880, alt: 'Opick shopping bags' }],
     },
     twitter: { card: 'summary_large_image', title: t('title'), description: t('description') },

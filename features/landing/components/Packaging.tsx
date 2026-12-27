@@ -17,21 +17,6 @@ const ITEMS = [
     width: 'lg:w-[28vw]',
     aspect: 'aspect-[4/5]',
   },
-  { key: 'holder', src: '/images/card-holder.jpg', position: '50% 50%', width: 'lg:w-[32vw]', aspect: 'aspect-square' },
-  {
-    key: 'platforms',
-    src: '/images/platforms-card.jpg',
-    position: '60% 50%',
-    width: 'lg:w-[40vw]',
-    aspect: 'aspect-[4/3]',
-  },
-  {
-    key: 'business',
-    src: '/images/business-card.jpg',
-    position: '50% 50%',
-    width: 'lg:w-[30vw]',
-    aspect: 'aspect-[4/5]',
-  },
 ] as const;
 
 // On large screens the section pins and its photos slide sideways as you scroll down.

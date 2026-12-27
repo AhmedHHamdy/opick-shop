@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { cn } from '@/shared/lib/utils';
-import { SECTIONS } from '../constants/contact';
+import { SECTIONS, whatsappUrl } from '../constants/contact';
 import { matchesFilter, STORE_FILTERS, STORES } from '../constants/stores';
 import { type Store, type StoreFilter } from '../types';
 import { EASE_OUT, MaskedLines, Reveal } from './Reveal';
@@ -151,7 +151,9 @@ export function Stores() {
             ))}
             <motion.li key="any" layout className="col-span-full" transition={{ duration: 0.45, ease: EASE_OUT }}>
               <a
-                href={`#${SECTIONS.order}`}
+                href={whatsappUrl(t('anyMessage'))}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group relative flex flex-col gap-5 overflow-hidden rounded-[1.75rem] border border-dashed border-lilac/25 p-5 transition-colors duration-300 hover:border-gold hover:bg-gold/5 sm:flex-row sm:items-center sm:p-6"
               >
                 <span className="grid size-9 place-items-center rounded-full bg-lilac/10 text-gold transition-transform duration-500 group-hover:rotate-90">
@@ -163,6 +165,7 @@ export function Stores() {
                 </div>
                 <span className="inline-flex h-11 w-fit items-center rounded-full bg-gold px-5 text-sm font-semibold text-ink transition-transform duration-300 group-hover:-translate-y-0.5">
                   {t('anyCta')}
+                  <span className="sr-only"> ({t('opensIn')})</span>
                 </span>
               </a>
             </motion.li>

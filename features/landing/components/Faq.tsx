@@ -8,7 +8,7 @@ import { cn } from '@/shared/lib/utils';
 import { SECTIONS } from '../constants/contact';
 import { EASE_OUT, MaskedLines, Reveal } from './Reveal';
 
-const KEYS = ['what', 'stores', 'order', 'price', 'where'] as const;
+const KEYS = ['why', 'stores', 'order', 'price', 'where'] as const;
 
 export function Faq() {
   const t = useTranslations('Faq');
