@@ -18,7 +18,8 @@ function Band({
   reverse?: boolean;
 }) {
   // Two identical halves: the track slides by exactly one half, then loops seamlessly.
-  // The track is always LTR so the -50% slide works the same in Arabic.
+  // The whole band is LTR, not just the track: in an RTL parent the track would hang off
+  // the left edge and the -50% slide would push it out of view.
   const half = (hidden: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((item, i) => (
@@ -35,8 +36,15 @@ function Band({
   );
 
   return (
-    <div className={cn('overflow-hidden py-4 sm:py-5', className)}>
-      <div dir="ltr" className={cn('flex w-max animate-marquee', reverse && '[animation-direction:reverse]')}>
+    <div dir="ltr" className={cn('overflow-hidden py-4 sm:py-5', className)}>
+      <div
+        className={cn(
+          'flex w-max animate-marquee',
+          reverse
+            ? '[animation-direction:reverse] rtl:[animation-direction:normal]'
+            : 'rtl:[animation-direction:reverse]'
+        )}
+      >
         {half(false)}
         {half(true)}
       </div>
@@ -47,8 +55,10 @@ function Band({
 export async function Marquee() {
   const t = await getTranslations('Marquee');
   const locale = (await getLocale()) as 'en' | 'ar';
-  const names = STORES.map(store => store.name[locale]);
-  const tagline = t('tagline').split(' · ');
+  // Bands are laid out left to right, so Arabic items go in reverse to be read right to left
+  const inReadingOrder = (items: string[]) => (locale === 'ar' ? items.toReversed() : items);
+  const names = inReadingOrder(STORES.map(store => store.name[locale]));
+  const tagline = inReadingOrder(t('tagline').split(' · '));
 
   return (
     <section
@@ -56,15 +66,15 @@ export async function Marquee() {
       className="relative z-10 -mt-20 overflow-hidden bg-[linear-gradient(to_bottom,transparent_50%,var(--color-lilac)_50%)] py-12 sm:-mt-24 sm:py-16"
     >
       <Band
-        items={tagline.concat(tagline)}
+        items={[...tagline, ...tagline, ...tagline]}
         reverse
-        className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3deg] bg-plum text-lilac"
+        className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3deg] bg-plum text-lilac rtl:-rotate-[3deg]"
         itemClassName="text-lilac/90"
         markClassName="text-gold"
       />
       <Band
         items={names}
-        className="relative -rotate-[2deg] bg-gold text-ink shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)]"
+        className="relative -mx-[5%] -rotate-[2deg] bg-gold text-ink shadow-[0_12px_24px_-14px_rgb(0_0_0/0.5)] rtl:rotate-[2deg]"
         markClassName="text-plum"
       />
     </section>

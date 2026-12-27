@@ -43,7 +43,7 @@ export async function Why() {
             >
               <CountUp
                 value={t(`items.${item.key}.stat`)}
-                className={cn('font-display text-[clamp(4.5rem,10vw,8rem)] leading-[0.85]', item.stat)}
+                className={cn('font-display text-[clamp(4.5rem,10vw,8rem)] leading-[0.85] rtl:text-right', item.stat)}
               />
               <div>
                 <h3 className="font-display text-3xl leading-none font-normal uppercase">

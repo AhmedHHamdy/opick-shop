@@ -32,10 +32,51 @@
     "invalid": "That doesn't look like a link. Copy the product URL from the store and paste it here.",
     "detected": "Got it — this one's from {store}.",
     "unknown": "Got it — we'll check this store for you.",
-    "next": "Send it to us on WhatsApp and we'll confirm the total before we buy.",
-    "whatsapp": "Send on WhatsApp",
-    "message": "Hi Opick! I'd like to order this: {link}",
+    "next": "Add your delivery details and we'll confirm the total before we buy.",
+    "continue": "Complete your order",
     "reset": "Another link"
+  },
+  "Order": {
+    "productsTitle": "Products",
+    "product": "Product {number}",
+    "remove": "Remove product {number}",
+    "link": "Product link",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "details": "Size or colour",
+    "detailsPlaceholder": "e.g. size M, black",
+    "add": "Add another product",
+    "customerTitle": "Delivery details",
+    "name": "Name",
+    "phone": "WhatsApp number",
+    "phoneHint": "If your number is outside Sudan, include the country code.",
+    "city": "City",
+    "cityPlaceholder": "e.g. Port Sudan",
+    "address": "Address",
+    "addressPlaceholder": "Area, street, nearest landmark",
+    "notes": "Notes (optional)",
+    "review": "Review order",
+    "preparing": "Preparing your order…",
+    "noPayment": "You don't pay anything now. We confirm the total with you first.",
+    "reviewTitle": "Check your order",
+    "reviewLead": "Make sure everything is right, then send it on WhatsApp. We receive your order once you press send inside WhatsApp.",
+    "send": "Send order on WhatsApp",
+    "edit": "Edit",
+    "copy": "Copy order",
+    "copied": "Copied",
+    "message": {
+      "heading": "New order from the Opick site",
+      "summary": "Order recap",
+      "products": "Products",
+      "customer": "Customer",
+      "notes": "Notes"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "link": "That isn't a valid link. Copy the product link from the store.",
+      "phone": "That number isn't valid. Example: 0912345678 or +966501234567"
+    }
   },
   "Marquee": {
     "tagline": "One link · Any store · Your door"
@@ -139,7 +180,7 @@
       },
       "order": {
         "q": "How do I place an order?",
-        "a": "Paste the product link on this page and send it to us on WhatsApp. We'll reply with the total and, once you confirm, we take it from there."
+        "a": "Paste the product link, fill in your delivery details and send the order on WhatsApp. We'll reply with the total and, once you confirm, we take it from there."
       },
       "price": {
         "q": "How much does it cost?",
@@ -154,7 +195,7 @@
   "Final": {
     "title1": "Got a link?",
     "title2": "Let's pick it.",
-    "lead": "Paste it below and we'll take it from there.",
+    "lead": "Fill in your order and send it to us on WhatsApp. We'll take it from there.",
     "instagram": "Follow us on Instagram"
   },
   "Footer": {

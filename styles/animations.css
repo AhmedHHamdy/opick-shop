@@ -46,11 +46,6 @@
   }
 }
 
-/* Marquees run the other way in RTL so they still read "forwards" */
-[dir='rtl'] .animate-marquee {
-  animation-direction: reverse;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -68,6 +63,8 @@
 @keyframes intro-lift {
   to {
     transform: translateY(-100%);
+    /* Otherwise it can flash back into view when the window is resized */
+    visibility: hidden;
   }
 }
 

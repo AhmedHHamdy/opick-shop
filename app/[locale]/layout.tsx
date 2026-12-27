@@ -1,7 +1,7 @@
 import '../../styles/globals.css';
 import { DirectionProvider } from '@base-ui/react';
 import type { Metadata, Viewport } from 'next';
-import { Alexandria, Anton, Poppins } from 'next/font/google';
+import { Anton, Cairo, Poppins } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { env } from '@/core/config/env';
@@ -12,15 +12,17 @@ import { SmoothScroll } from '@/features/landing';
 // Display: Anton (the condensed type on the Opick posters)
 const anton = Anton({ variable: '--font-anton', weight: '400', subsets: ['latin'] });
 
-// Body: Poppins (close to the "pick" wordmark)
+// Body: Poppins (close to the "pick" wordmark). No automatic fallback: on Windows it is Arial, which
+// has Arabic letters, so Arabic text would stop there and never reach Cairo.
 const poppins = Poppins({
   variable: '--font-poppins',
   weight: ['400', '500', '600', '700'],
   subsets: ['latin', 'latin-ext'],
+  adjustFontFallback: false,
 });
 
-// Arabic: Alexandria covers both body and display weights
-const alexandria = Alexandria({ variable: '--font-alexandria', subsets: ['arabic', 'latin'] });
+// Arabic: Cairo. Its black weight has the blocky poster feel of Anton; the lighter weights set body text
+const cairo = Cairo({ variable: '--font-cairo', subsets: ['arabic', 'latin'] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Metadata');
@@ -62,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
     <html
       lang={locale}
       dir={dir}
-      className={`${anton.variable} ${poppins.variable} ${alexandria.variable} h-full antialiased`}
+      className={`${anton.variable} ${poppins.variable} ${cairo.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
         <SessionProvider>

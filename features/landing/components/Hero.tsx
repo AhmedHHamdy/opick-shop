@@ -89,7 +89,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: INTRO + 0.6, duration: 0.8, ease: EASE_OUT }}
           >
-            <PasteLink tone="dark" />
+            <PasteLink />
           </motion.div>
 
           <motion.div
@@ -190,7 +190,10 @@ export function Hero() {
                   <path id="badge-circle" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0" />
                 </defs>
                 <text direction="ltr" className="fill-current text-[8.6px] font-semibold tracking-[0.12em] uppercase">
-                  <textPath href="#badge-circle">{t('badge')}</textPath>
+                  {/* Fitted to the circle's length (2π × 37), so the text goes all the way round in both languages */}
+                  <textPath href="#badge-circle" textLength="230" lengthAdjust="spacingAndGlyphs">
+                    {t('badge')}
+                  </textPath>
                 </text>
               </svg>
               <OpickMark className="absolute inset-[31%] w-[38%] text-plum" />
@@ -201,7 +204,7 @@ export function Hero() {
 
       {/* Scroll cue */}
       <motion.div
-        className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex"
+        className="pointer-events-none absolute inset-x-0 bottom-28 hidden justify-center xl:flex"
         style={{ opacity: fade }}
         aria-hidden
       >

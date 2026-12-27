@@ -7,6 +7,7 @@ export * from './components/Intro';
 export * from './components/Logo';
 export * from './components/Marquee';
 export * from './components/Navbar';
+export * from './components/OrderProvider';
 export * from './components/Packaging';
 export * from './components/SmoothScroll';
 export * from './components/Statement';

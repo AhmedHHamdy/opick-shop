@@ -31,7 +31,7 @@ export async function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink-950 px-5 pt-20 text-lilac sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-12 pb-16 md:grid-cols-12">
-        <div className="md:col-span-6">
+        <div className="md:col-span-5">
           <OpickLogo className="text-5xl" />
           <p className="mt-6 max-w-sm text-lg text-lilac/65">{t('tagline')}</p>
         </div>
@@ -47,7 +47,7 @@ export async function Footer() {
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-3">
+        <div className="md:col-span-4">
           <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{t('contact')}</p>
           <ul className="mt-5 space-y-3">
             {contact.map(({ href, label, icon: Icon, external }) => (

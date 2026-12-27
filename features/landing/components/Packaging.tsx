@@ -69,7 +69,8 @@ export function Packaging() {
           style={{ x: distance ? x : 0 }}
           className={cn(
             'flex w-max items-end gap-5 px-5 sm:gap-8 sm:px-8 lg:px-[6vw]',
-            !distance && 'w-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto pb-4'
+            !distance &&
+              'w-full snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] overflow-x-auto pb-4 sm:scroll-px-8'
           )}
         >
           <div className="w-[80vw] shrink-0 snap-start self-center sm:w-[60vw] lg:w-[34vw] lg:pe-[4vw]">

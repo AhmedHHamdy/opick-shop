@@ -141,7 +141,7 @@ export function Navbar() {
                   <motion.a
                     href={`#${link.id}`}
                     onClick={() => setOpen(false)}
-                    className="block font-display text-6xl leading-[1.1] uppercase transition-colors hover:text-gold"
+                    className="block font-display text-6xl leading-[1.1] uppercase transition-colors hover:text-gold rtl:text-5xl"
                     variants={{ hidden: { y: '100%' }, visible: { y: '0%' } }}
                     transition={{ duration: 0.7, ease: EASE_OUT }}
                   >

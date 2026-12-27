@@ -1,13 +1,15 @@
 'use client';
 
-import { ArrowRight, Check, Link2, MessageCircle, RotateCcw } from 'lucide-react';
+import { ArrowRight, Check, Link2, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
-import { whatsappUrl } from '../constants/contact';
+import { SECTIONS } from '../constants/contact';
 import { findStoreByUrl } from '../constants/stores';
+import { parseProductLink } from '../lib/product-link';
 import { type Store } from '../types';
+import { useOrder } from './OrderProvider';
 import { EASE_OUT } from './Reveal';
 
 const EXAMPLES = [
@@ -19,23 +21,6 @@ const EXAMPLES = [
 ];
 
 type Result = { status: 'idle' } | { status: 'invalid' } | { status: 'ok'; link: string; store?: Store };
-
-// Pulls a URL out of whatever was pasted: a bare link, 'amazon.sa/dp/…' without
-// https, or a "share" message from a shopping app that has a link inside it.
-export function parseProductLink(input: string): URL | null {
-  const text = input.trim();
-  if (!text) return null;
-
-  const candidate = text.match(/https?:\/\/[^\s]+/i)?.[0] ?? (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(text) ? text : null);
-  if (!candidate) return null;
-
-  try {
-    const url = new URL(/^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`);
-    return url.hostname.includes('.') ? url : null;
-  } catch {
-    return null;
-  }
-}
 
 // Types example links into the empty input, like someone pasting them
 function useTypingPlaceholder(active: boolean) {
@@ -79,17 +64,16 @@ function useTypingPlaceholder(active: boolean) {
   return active ? text : '';
 }
 
-export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
+export function PasteLink() {
   const t = useTranslations('Paste');
   const locale = useLocale() as 'en' | 'ar';
+  const { addLink } = useOrder();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState('');
   const [focused, setFocused] = useState(false);
   const [result, setResult] = useState<Result>({ status: 'idle' });
   const typed = useTypingPlaceholder(!value && !focused && result.status !== 'ok');
-
-  const dark = tone === 'dark';
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -109,7 +93,7 @@ export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light
   }
 
   return (
-    <div className={cn('w-full max-w-xl', className)}>
+    <div className="w-full max-w-xl">
       <AnimatePresence mode="wait" initial={false}>
         {result.status !== 'ok' ? (
           <motion.form
@@ -127,13 +111,11 @@ export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light
             <div
               className={cn(
                 'relative flex items-center gap-2 rounded-full border p-1.5 ps-5 transition-[border-color,box-shadow] duration-300',
-                dark
-                  ? 'border-white/15 bg-white/[0.07] backdrop-blur-md focus-within:border-gold/70 focus-within:shadow-[0_0_0_6px_rgb(255_185_1/0.12)]'
-                  : 'border-plum/15 bg-white shadow-[0_20px_50px_-20px_rgb(55_27_98/0.45)] focus-within:border-plum/50 focus-within:shadow-[0_0_0_6px_rgb(55_27_98/0.1)]',
+                'border-white/15 bg-white/[0.07] backdrop-blur-md focus-within:border-gold/70 focus-within:shadow-[0_0_0_6px_rgb(255_185_1/0.12)]',
                 result.status === 'invalid' && 'border-error-400'
               )}
             >
-              <Link2 className={cn('size-5 shrink-0', dark ? 'text-gold' : 'text-plum')} aria-hidden />
+              <Link2 className="size-5 shrink-0 text-gold" aria-hidden />
               <div className="relative min-w-0 flex-1">
                 <input
                   ref={inputRef}
@@ -153,31 +135,22 @@ export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light
                   placeholder={focused ? t('placeholder') : ''}
                   aria-invalid={result.status === 'invalid'}
                   aria-describedby={result.status === 'invalid' ? `${inputId}-error` : undefined}
-                  className={cn(
-                    'h-12 w-full bg-transparent text-base outline-none rtl:text-right',
-                    dark ? 'text-lilac placeholder:text-lilac/45' : 'text-ink placeholder:text-ink/40'
-                  )}
+                  className="h-12 w-full bg-transparent text-base text-lilac outline-none placeholder:text-lilac/45 rtl:text-right"
                 />
                 {!value && !focused && (
                   <span
                     aria-hidden
                     dir="ltr"
-                    className={cn(
-                      'pointer-events-none absolute inset-0 flex items-center overflow-hidden text-base whitespace-nowrap rtl:justify-end',
-                      dark ? 'text-lilac/50' : 'text-ink/45'
-                    )}
+                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden text-base whitespace-nowrap text-lilac/50 rtl:justify-end"
                   >
                     {typed || t('placeholder')}
-                    <span className={cn('ms-0.5 h-5 w-px animate-pulse', dark ? 'bg-gold' : 'bg-plum')} />
+                    <span className="ms-0.5 h-5 w-px animate-pulse bg-gold" />
                   </span>
                 )}
               </div>
               <button
                 type="submit"
-                className={cn(
-                  'group inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,background-color] duration-300 hover:-translate-y-0.5 sm:px-6',
-                  dark ? 'bg-gold text-ink hover:bg-gold-300' : 'bg-plum text-lilac hover:bg-plum-700'
-                )}
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-ink transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-gold-300 sm:px-6"
               >
                 {t('submit')}
                 <ArrowRight
@@ -191,7 +164,7 @@ export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light
                 <motion.p
                   id={`${inputId}-error`}
                   role="alert"
-                  className={cn('mt-3 ps-5 text-sm', dark ? 'text-error-300' : 'text-error-700')}
+                  className="mt-3 ps-5 text-sm text-error-300"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -205,12 +178,7 @@ export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light
           <motion.div
             key="result"
             role="status"
-            className={cn(
-              'rounded-[1.75rem] border p-5 sm:p-6',
-              dark
-                ? 'border-white/15 bg-white/[0.07] text-lilac backdrop-blur-md'
-                : 'border-plum/10 bg-white text-ink shadow-xl'
-            )}
+            className="rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-5 text-lilac backdrop-blur-md sm:p-6"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12 }}
@@ -229,42 +197,31 @@ export function PasteLink({ tone = 'dark', className }: { tone?: 'dark' | 'light
                     : undefined
                 }
               >
-                {result.store ? (
-                  result.store.name.en.slice(0, 1).toUpperCase()
-                ) : (
-                  <Check className={cn('size-5', dark ? 'text-gold' : 'text-plum')} />
-                )}
+                {result.store ? result.store.name.en.slice(0, 1).toUpperCase() : <Check className="size-5 text-gold" />}
               </span>
               <div className="min-w-0">
                 <p className="font-semibold">
                   {result.store ? t('detected', { store: result.store.name[locale] }) : t('unknown')}
                 </p>
-                <p
-                  dir="ltr"
-                  className={cn('mt-0.5 truncate text-sm rtl:text-right', dark ? 'text-lilac/55' : 'text-ink/50')}
-                >
+                <p dir="ltr" className="mt-0.5 truncate text-sm text-lilac/55 rtl:text-right">
                   {result.link}
                 </p>
-                <p className={cn('mt-2 text-sm', dark ? 'text-lilac/80' : 'text-ink/70')}>{t('next')}</p>
+                <p className="mt-2 text-sm text-lilac/80">{t('next')}</p>
               </div>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
               <a
-                href={whatsappUrl(t('message', { link: result.link }))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-[#06301a] transition-transform duration-300 hover:-translate-y-0.5"
+                href={`#${SECTIONS.order}`}
+                onClick={() => addLink(result.link)}
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-ink transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-gold-300"
               >
-                <MessageCircle className="size-4" aria-hidden />
-                {t('whatsapp')}
+                {t('continue')}
+                <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden />
               </a>
               <button
                 type="button"
                 onClick={reset}
-                className={cn(
-                  'inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors',
-                  dark ? 'bg-white/10 hover:bg-white/15' : 'bg-plum/5 hover:bg-plum/10'
-                )}
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-medium transition-colors hover:bg-white/15"
               >
                 <RotateCcw className="size-4" aria-hidden />
                 {t('reset')}

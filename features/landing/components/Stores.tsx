@@ -48,20 +48,23 @@ function StoreTile({ store }: { store: Store }) {
         <p
           dir="ltr"
           className={cn(
-            'text-[clamp(1.1rem,4.4vw,2.15rem)] leading-none sm:text-[clamp(1.4rem,2.6vw,2.15rem)]',
+            'text-[clamp(1.1rem,4.4vw,2.15rem)] leading-none sm:text-[clamp(1.4rem,2.6vw,2.15rem)] rtl:text-right',
             WORDMARK[store.wordmark]
           )}
         >
           {store.name.en}
         </p>
         {locale === 'ar' && <p className="mt-2 text-sm opacity-75">{store.name.ar}</p>}
-        <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium opacity-0 transition-opacity duration-300 group-hover:opacity-80 group-focus-visible:opacity-80">
+        {/* Hover hint: small tiles have no room for it, and touch screens have no hover */}
+        <p
+          className="mt-3 hidden text-xs font-medium opacity-0 transition-opacity duration-300 group-hover:opacity-80 group-focus-visible:opacity-80 sm:block"
+          aria-hidden
+        >
           {t('visit')}
-          <span className="sr-only">
-            {' '}
-            {store.name[locale]} ({t('opensIn')})
-          </span>
         </p>
+        <span className="sr-only">
+          {t('visit')} {store.name[locale]} ({t('opensIn')})
+        </span>
       </div>
     </a>
   );

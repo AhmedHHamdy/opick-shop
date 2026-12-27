@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { INSTAGRAM_URL, SECTIONS } from '../constants/contact';
 import { InstagramIcon } from './InstagramIcon';
 import { OpickMark } from './Logo';
-import { PasteLink } from './PasteLink';
+import { OrderForm } from './OrderForm';
 import { MaskedLines, Reveal } from './Reveal';
 
 export async function FinalCta() {
@@ -20,7 +20,7 @@ export async function FinalCta() {
       <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
         <h2
           id="order-title"
-          className="font-display text-[clamp(3.6rem,11vw,9.5rem)] leading-[0.9] font-normal uppercase"
+          className="font-display text-[clamp(3.6rem,11vw,9.5rem)] leading-[0.9] font-normal uppercase rtl:text-[clamp(2.6rem,12vw,7rem)]"
         >
           <MaskedLines
             lines={[
@@ -32,9 +32,9 @@ export async function FinalCta() {
         <Reveal delay={0.15}>
           <p className="mt-6 text-lg text-ink/70">{t('lead')}</p>
         </Reveal>
-        <Reveal delay={0.25} className="mt-10 flex w-full justify-center">
-          <PasteLink tone="light" className="text-start" />
-        </Reveal>
+        <div className="mt-10 w-full">
+          <OrderForm />
+        </div>
         <Reveal delay={0.35}>
           <a
             href={INSTAGRAM_URL}

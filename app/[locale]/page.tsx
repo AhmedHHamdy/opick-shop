@@ -7,6 +7,7 @@ import {
   Intro,
   Marquee,
   Navbar,
+  OrderProvider,
   Packaging,
   Statement,
   Stores,
@@ -16,7 +17,7 @@ import {
 // Landing page. Static: prerendered per locale at build time.
 export default function Home() {
   return (
-    <>
+    <OrderProvider>
       <Intro />
       <Navbar />
       <main className="flex-1">
@@ -31,6 +32,6 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-    </>
+    </OrderProvider>
   );
 }

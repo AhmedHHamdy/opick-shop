@@ -63,10 +63,11 @@ export function MaskedLines({
       transition={{ staggerChildren: 0.09, delayChildren: delay }}
     >
       {lines.map(line => (
-        <span key={line.text} className="block overflow-hidden pb-[0.06em]">
+        // Arabic needs a taller mask: hamzas and dots reach past the line box and would be cut off
+        <span key={line.text} className="block overflow-hidden pb-[0.06em] rtl:-my-[0.2em] rtl:py-[0.2em]">
           <motion.span
             className={cn('block', lineClassName, line.className)}
-            variants={{ hidden: { y: '110%' }, visible: { y: '0%' } }}
+            variants={{ hidden: { y: '130%' }, visible: { y: '0%' } }}
             transition={{ duration: 1, ease: EASE_OUT }}
           >
             {line.text}

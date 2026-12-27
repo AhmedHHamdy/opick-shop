@@ -170,9 +170,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Latin fonts first; Arabic glyphs fall through to Alexandria */
-  --font-sans: var(--font-poppins), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-anton), var(--font-alexandria), Impact, sans-serif;
+  /* Latin fonts first; Arabic glyphs fall through to Cairo */
+  --font-sans: var(--font-poppins), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), var(--font-cairo), Impact, sans-serif;
   --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
   --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);

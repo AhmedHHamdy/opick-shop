@@ -6,6 +6,10 @@ import { z } from 'zod';
 export const env = createEnv({
   server: {
     AUTH_SECRET: z.string().min(1),
+    // Writes the recap on orders. Optional: without it, orders are sent without the recap
+    GEMINI_API_KEY: z.string().min(1).optional(),
+    // Change it if Google retires the default model
+    GEMINI_MODEL: z.string().min(1).default('gemini-3.5-flash-lite'),
   },
   client: {
     NEXT_PUBLIC_BASE_URL: z.url(),
@@ -18,6 +22,8 @@ export const env = createEnv({
 
   runtimeEnv: {
     AUTH_SECRET: process.env.AUTH_SECRET,
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+    GEMINI_MODEL: process.env.GEMINI_MODEL,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NODE_ENV: process.env.NODE_ENV,

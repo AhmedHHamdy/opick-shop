@@ -1,8 +1,8 @@
-// Contact details from the Opick business card. Change them here and the whole page updates.
+// Opick contact details. Change them here and the whole page updates.
 export const CONTACT = {
   // International format without '+' or spaces, as wa.me expects
-  whatsapp: '249929970099',
-  phoneDisplay: '+249 92 997 0099',
+  whatsapp: '966509118403',
+  phoneDisplay: '+966 50 911 8403',
   instagram: 'opick.shop',
   website: 'opick.com',
 } as const;

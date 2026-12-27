@@ -48,16 +48,26 @@
 }
 
 /* Anton has no Arabic glyphs and only one weight. In Arabic, set display type in
-   Alexandria at a heavy weight, give it room for dots and descenders, and drop
+   Cairo at its black weight, give it room for dots and descenders, and drop
    letter-spacing, which breaks joined letters. */
 :lang(ar) .font-display {
-  font-family: var(--font-alexandria), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-cairo), sans-serif;
+  font-weight: 900;
   line-height: 1.3;
   letter-spacing: 0;
 }
 
-:lang(ar) [class*='tracking-'] {
+/* Cairo's 500 and 600 look almost like its regular weight, so Arabic goes one step heavier */
+:lang(ar) .font-medium:not([dir='ltr'], [dir='ltr'] *) {
+  font-weight: 600;
+}
+
+:lang(ar) .font-semibold:not([dir='ltr'], [dir='ltr'] *) {
+  font-weight: 700;
+}
+
+/* Latin wordmarks (dir="ltr") keep their spacing */
+:lang(ar) [class*='tracking-']:not([dir='ltr'], [dir='ltr'] *) {
   letter-spacing: 0;
 }
 
