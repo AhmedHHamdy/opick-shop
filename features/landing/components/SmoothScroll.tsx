@@ -1,18 +1,19 @@
 'use client';
 
 import { ReactLenis } from 'lenis/react';
-import { useReducedMotion } from 'motion/react';
+import { useMediaQuery } from '@/core/hooks/useMediaQuery';
 
-// Smooth, eased page scrolling (the "studio" feel). Anchor links (#how, #stores…)
-// are animated by Lenis too. Turned off for people who prefer reduced motion.
+// Smooth, eased page scrolling (the "studio" feel) for mouse and trackpad. Anchor links (#how, #stores…)
+// are animated by Lenis too. Phones already scroll smoothly by themselves, so there it would only cost
+// battery and frames; their anchor links use CSS smooth scrolling (styles/base.css).
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) return children;
+  const enabled = useMediaQuery('(pointer: fine) and (prefers-reduced-motion: no-preference)');
 
   return (
-    <ReactLenis root options={{ lerp: 0.1, anchors: { offset: -16 }, autoRaf: true }}>
+    <>
       {children}
-    </ReactLenis>
+      {/* Next to the page, not around it: wrapping it later would remount everything */}
+      {enabled && <ReactLenis root options={{ lerp: 0.1, anchors: { offset: -16 }, autoRaf: true }} />}
+    </>
   );
 }

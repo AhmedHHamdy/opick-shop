@@ -63,7 +63,7 @@ export async function Marquee() {
   return (
     <section
       aria-label={t('tagline')}
-      className="relative z-10 -mt-20 overflow-hidden bg-[linear-gradient(to_bottom,transparent_50%,var(--color-lilac)_50%)] py-12 sm:-mt-24 sm:py-16"
+      className="relative z-10 -mt-20 overflow-hidden bg-[linear-gradient(to_bottom,transparent_50%,var(--color-lilac)_50%)] py-12 offscreen-pause [contain-intrinsic-height:auto_5rem] sm:-mt-24 sm:py-16"
     >
       <Band
         items={[...tagline, ...tagline, ...tagline]}

@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowRight, Check, Link2, RotateCcw } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
@@ -64,6 +64,24 @@ function useTypingPlaceholder(active: boolean) {
   return active ? text : '';
 }
 
+// Its own component so each typed letter re-renders only this line, and only while it's on screen
+function TypingPlaceholder({ fallback }: { fallback: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const typed = useTypingPlaceholder(useInView(ref));
+
+  return (
+    <span
+      ref={ref}
+      aria-hidden
+      dir="ltr"
+      className="pointer-events-none absolute inset-0 flex items-center overflow-hidden text-base whitespace-nowrap text-lilac/50 rtl:justify-end"
+    >
+      {typed || fallback}
+      <span className="ms-0.5 h-5 w-px animate-pulse bg-gold" />
+    </span>
+  );
+}
+
 export function PasteLink() {
   const t = useTranslations('Paste');
   const locale = useLocale() as 'en' | 'ar';
@@ -73,7 +91,6 @@ export function PasteLink() {
   const [value, setValue] = useState('');
   const [focused, setFocused] = useState(false);
   const [result, setResult] = useState<Result>({ status: 'idle' });
-  const typed = useTypingPlaceholder(!value && !focused && result.status !== 'ok');
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -111,7 +128,7 @@ export function PasteLink() {
             <div
               className={cn(
                 'relative flex items-center gap-2 rounded-full border p-1.5 ps-5 transition-[border-color,box-shadow] duration-300',
-                'border-white/15 bg-white/[0.07] backdrop-blur-md focus-within:border-gold/70 focus-within:shadow-[0_0_0_6px_rgb(255_185_1/0.12)]',
+                'border-white/15 bg-white/[0.07] focus-within:border-gold/70 focus-within:shadow-[0_0_0_6px_rgb(255_185_1/0.12)] lg:backdrop-blur-md',
                 result.status === 'invalid' && 'border-error-400'
               )}
             >
@@ -137,16 +154,7 @@ export function PasteLink() {
                   aria-describedby={result.status === 'invalid' ? `${inputId}-error` : undefined}
                   className="h-12 w-full bg-transparent text-base text-lilac outline-none placeholder:text-lilac/45 rtl:text-right"
                 />
-                {!value && !focused && (
-                  <span
-                    aria-hidden
-                    dir="ltr"
-                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden text-base whitespace-nowrap text-lilac/50 rtl:justify-end"
-                  >
-                    {typed || t('placeholder')}
-                    <span className="ms-0.5 h-5 w-px animate-pulse bg-gold" />
-                  </span>
-                )}
+                {!value && !focused && <TypingPlaceholder fallback={t('placeholder')} />}
               </div>
               <button
                 type="submit"
@@ -178,7 +186,7 @@ export function PasteLink() {
           <motion.div
             key="result"
             role="status"
-            className="rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-5 text-lilac backdrop-blur-md sm:p-6"
+            className="rounded-[1.75rem] border border-white/15 bg-white/[0.07] p-5 text-lilac sm:p-6 lg:backdrop-blur-md"
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12 }}

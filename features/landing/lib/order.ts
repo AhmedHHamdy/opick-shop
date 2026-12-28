@@ -79,10 +79,12 @@ export function buildOrderMessage(order: {
   products: Product[];
   customer: Customer;
   summary: string | null;
+  // Same order as `products`; a missing or null one falls back to the store's own link
+  shortLinks?: (string | null)[];
   labels: MessageLabels;
   locale: 'en' | 'ar';
 }): string {
-  const { products, customer, summary, labels, locale } = order;
+  const { products, customer, summary, shortLinks, labels, locale } = order;
   const lines = [`*${labels.heading}*`];
 
   if (summary) lines.push('', `*${labels.summary}*`, plain(summary));
@@ -93,7 +95,7 @@ export function buildOrderMessage(order: {
     if (!url) return;
     lines.push(`${i + 1}. ${storeNameFor(url, locale)} — ${labels.quantity}: ${product.quantity}`);
     if (product.details.trim()) lines.push(`${labels.details}: ${plain(product.details)}`);
-    lines.push(cleanLink(url));
+    lines.push(shortLinks?.[i] ?? cleanLink(url));
   });
 
   lines.push('', `*${labels.customer}*`);

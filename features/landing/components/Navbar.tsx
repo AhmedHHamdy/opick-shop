@@ -62,11 +62,12 @@ export function Navbar() {
       >
         {/* The pill reaches 12px (px-3) past the page content on each side, so the logo and the
             CTA line up with the content edges (max-w-7xl, px-5 / sm:px-8) in English and Arabic. */}
+        {/* The frosted glass is for large screens only: it re-blurs the page on every scroll step */}
         <nav
           className={cn(
             'mx-auto flex h-16 max-w-[77.5rem] items-center justify-between gap-4 rounded-full border px-3 text-lilac transition-[background-color,border-color,box-shadow] duration-500',
             scrolled || open
-              ? 'border-white/10 bg-plum-950/75 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.5)] backdrop-blur-xl'
+              ? 'border-white/10 bg-plum-950/95 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.5)] lg:bg-plum-950/75 lg:backdrop-blur-xl'
               : 'border-transparent bg-transparent'
           )}
         >

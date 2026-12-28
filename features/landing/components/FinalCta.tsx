@@ -15,7 +15,7 @@ export async function FinalCta() {
       aria-labelledby="order-title"
     >
       <div className="pointer-events-none absolute inset-0 -z-10 bg-polka opacity-[0.16]" aria-hidden />
-      <OpickMark className="pointer-events-none absolute -end-24 -bottom-24 -z-10 w-[28rem] animate-float text-plum/10 sm:w-[36rem]" />
+      <OpickMark className="pointer-events-none absolute -end-24 -bottom-24 -z-10 w-[28rem] text-plum/10 sm:w-[36rem] lg:animate-float" />
 
       <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
         <h2

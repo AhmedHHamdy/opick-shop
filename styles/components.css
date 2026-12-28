@@ -36,6 +36,26 @@
     17px 17px;
 }
 
+/* Soft round glow in the `--glow` colour. Looks like a circle with a big blur() but is only a gradient:
+   phones struggle to draw blurs this large. */
+@utility bg-glow {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 93%, transparent),
+    color-mix(in srgb, var(--glow) 80%, transparent) 30%,
+    color-mix(in srgb, var(--glow) 50%, transparent) 55%,
+    color-mix(in srgb, var(--glow) 16%, transparent) 77%,
+    transparent
+  );
+}
+
+/* Skips drawing a section while it is off screen, which also pauses its endless animations.
+   Pass its rough height (contain-intrinsic-size) for before it has been drawn once. */
+@utility offscreen-pause {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100svh;
+}
+
 /* Grain overlay for large dark surfaces */
 @utility bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");

@@ -17,7 +17,7 @@ import { Input } from '@/shared/components/ui/input';
 import { NumberField } from '@/shared/components/ui/number-field';
 import { Textarea } from '@/shared/components/ui/textarea';
 import { cn } from '@/shared/lib/utils';
-import { summarizeOrder } from '../actions/summarize-order';
+import { prepareOrder } from '../actions/prepare-order';
 import { whatsappUrl } from '../constants/contact';
 import {
   buildOrderMessage,
@@ -116,12 +116,12 @@ export function OrderForm() {
     }
 
     startTransition(async () => {
-      // Only the products and notes are sent for the summary; the customer's details stay in the browser
-      const summary = await summarizeOrder({
+      // Only the products and notes are sent to the server; the customer's details stay in the browser
+      const { summary, shortLinks } = await prepareOrder({
         locale,
         notes: customer.notes,
         products: products.map(({ link, quantity, details }) => ({ link, quantity, details })),
-      }).catch(() => null);
+      }).catch(() => ({ summary: null, shortLinks: [] }));
 
       setCopied(false);
       setMessage(
@@ -129,6 +129,7 @@ export function OrderForm() {
           products,
           customer,
           summary,
+          shortLinks,
           locale,
           labels: {
             heading: t('message.heading'),

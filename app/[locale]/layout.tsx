@@ -17,7 +17,7 @@ const anton = Anton({ variable: '--font-anton', weight: '400', subsets: ['latin'
 const poppins = Poppins({
   variable: '--font-poppins',
   weight: ['400', '500', '600', '700'],
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   adjustFontFallback: false,
 });
 
@@ -64,6 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
     <html
       lang={locale}
       dir={dir}
+      data-scroll-behavior="smooth"
       className={`${anton.variable} ${poppins.variable} ${cairo.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">

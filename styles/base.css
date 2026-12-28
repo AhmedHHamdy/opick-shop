@@ -5,6 +5,13 @@ html {
   /* overflow-y: scroll; */
 }
 
+/* Touch screens don't load Lenis (see SmoothScroll.tsx), so anchor links glide with plain CSS */
+@media not all and (pointer: fine) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   /* font-family: var(--font-sans), Arial, Helvetica, sans-serif; */
   /* @apply bg-background text-foreground; */

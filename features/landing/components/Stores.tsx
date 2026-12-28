@@ -82,11 +82,11 @@ export function Stores() {
       aria-labelledby="stores-title"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.08] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.08] mix-blend-overlay max-lg:hidden"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute start-1/3 -top-56 -z-10 size-[40rem] rounded-full bg-plum/60 blur-[150px]"
+        className="pointer-events-none absolute start-[calc(33.333%-18.75rem)] -top-[32.75rem] -z-10 size-[77.5rem] bg-glow opacity-60 [--glow:var(--color-plum)]"
         aria-hidden
       />
 

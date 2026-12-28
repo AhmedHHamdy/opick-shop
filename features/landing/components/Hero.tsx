@@ -4,15 +4,17 @@ import { ArrowDown } from 'lucide-react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRef } from 'react';
+import { type CSSProperties, useRef } from 'react';
+import { useMediaQuery } from '@/core/hooks/useMediaQuery';
 import { SECTIONS } from '../constants/contact';
 import { STORES } from '../constants/stores';
 import { OpickMark } from './Logo';
 import { PasteLink } from './PasteLink';
-import { EASE_OUT, MaskedLines } from './Reveal';
+import { MaskedLines } from './Reveal';
 
 // Hero animations start once the intro curtain has lifted
 const INTRO = 1.15;
+const startAt = (seconds: number) => ({ '--in': `${seconds}s` }) as CSSProperties;
 const PREVIEW_STORES = STORES.slice(0, 5);
 
 export function Hero() {
@@ -20,7 +22,9 @@ export function Hero() {
   const locale = useLocale() as 'en' | 'ar';
   const ref = useRef<HTMLElement>(null);
 
-  // Parallax: the photos drift at different speeds as the hero scrolls away
+  // Parallax: the photos drift at different speeds as the hero scrolls away. Only on large screens, where
+  // text and photos sit side by side; on phones it would repaint the whole hero on every scroll step.
+  const parallax = useMediaQuery('(min-width: 1024px)');
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
   const backY = useTransform(progress, [0, 1], ['0%', '22%']);
@@ -33,31 +37,29 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative isolate overflow-hidden bg-plum-950 text-lilac"
+      className="relative isolate overflow-hidden bg-plum-950 text-lilac offscreen-pause"
       aria-labelledby="hero-title"
     >
       {/* Background: brand dots, a warm glow and grain */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-polka-soft [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_75%)] opacity-70" />
-        <div className="absolute -start-40 -top-40 size-[42rem] rounded-full bg-plum-700/60 blur-[140px]" />
-        <div className="absolute end-[-10rem] bottom-[-14rem] size-[36rem] rounded-full bg-gold/20 blur-[140px]" />
-        <div className="absolute inset-0 bg-grain opacity-[0.12] mix-blend-overlay" />
+        <div className="absolute -start-[27.5rem] -top-[27.5rem] size-[77rem] bg-glow opacity-60 [--glow:var(--color-plum-700)]" />
+        <div className="absolute -end-[27.5rem] -bottom-[31.5rem] size-[71rem] bg-glow opacity-20 [--glow:var(--color-gold)]" />
+        <div className="absolute inset-0 bg-grain opacity-[0.12] mix-blend-overlay max-lg:hidden" />
       </div>
 
       <div className="mx-auto grid min-h-svh max-w-7xl grid-cols-1 items-center gap-14 px-5 pt-28 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pt-24">
-        <motion.div className="lg:col-span-7" style={{ y: textY, opacity: fade }}>
-          <motion.p
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] py-2 ps-3 pe-4 text-xs font-medium text-lilac/85 backdrop-blur-sm sm:text-sm"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: INTRO, duration: 0.7, ease: EASE_OUT }}
+        <motion.div className="lg:col-span-7" style={parallax ? { y: textY, opacity: fade } : undefined}>
+          <p
+            className="hero-rise inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] py-2 ps-3 pe-4 text-xs font-medium text-lilac/85 sm:text-sm lg:backdrop-blur-sm"
+            style={startAt(INTRO)}
           >
             <span className="relative flex size-2">
               <span className="absolute inset-0 animate-ping-soft rounded-full bg-gold" />
               <span className="relative size-2 rounded-full bg-gold" />
             </span>
             {t('eyebrow')}
-          </motion.p>
+          </p>
 
           <h1
             id="hero-title"
@@ -74,30 +76,18 @@ export function Hero() {
             />
           </h1>
 
-          <motion.p
-            className="mt-6 max-w-xl text-base leading-relaxed text-lilac/75 sm:text-lg"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: INTRO + 0.45, duration: 0.8, ease: EASE_OUT }}
+          <p
+            className="hero-rise mt-6 max-w-xl text-base leading-relaxed text-lilac/75 sm:text-lg"
+            style={startAt(INTRO + 0.45)}
           >
             {t('lead')}
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="mt-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: INTRO + 0.6, duration: 0.8, ease: EASE_OUT }}
-          >
+          <div className="hero-rise mt-8" style={startAt(INTRO + 0.6)}>
             <PasteLink />
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: INTRO + 0.8, duration: 0.8 }}
-          >
+          <div className="hero-rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-4" style={startAt(INTRO + 0.8)}>
             <div className="flex items-center gap-3">
               <span className="text-xs text-lilac/55">{t('worksWith')}</span>
               <ul className="flex -space-x-2 rtl:space-x-reverse">
@@ -123,24 +113,17 @@ export function Hero() {
               {t('secondary')}
               <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Photo collage */}
         <div className="relative mx-auto aspect-[4/5] w-full max-w-md lg:col-span-5 lg:max-w-none">
-          <motion.div className="absolute inset-x-[6%] top-0 bottom-[12%]" style={{ y: backY }}>
-            <motion.div
-              className="relative size-full overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10"
-              initial={{ clipPath: 'inset(100% 0% 0% 0% round 2rem)', rotate: 0 }}
-              animate={{ clipPath: 'inset(0% 0% 0% 0% round 2rem)', rotate: 3 }}
-              transition={{ delay: INTRO + 0.1, duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
+          <motion.div className="absolute inset-x-[6%] top-0 bottom-[12%]" style={parallax ? { y: backY } : undefined}>
+            <div
+              className="hero-photo relative size-full overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10"
+              style={startAt(INTRO + 0.1)}
             >
-              <motion.div
-                className="absolute inset-0"
-                initial={{ scale: 1.3 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: INTRO + 0.1, duration: 1.6, ease: EASE_OUT }}
-              >
+              <div className="hero-zoom absolute inset-0" style={startAt(INTRO + 0.1)}>
                 <Image
                   src="/images/packaging.jpg"
                   alt=""
@@ -149,17 +132,15 @@ export function Hero() {
                   sizes="(min-width: 1024px) 36vw, 90vw"
                   className="object-cover object-[50%_40%]"
                 />
-              </motion.div>
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-plum-950/50 via-transparent to-transparent" />
-            </motion.div>
+            </div>
           </motion.div>
 
-          <motion.div className="absolute start-[-4%] bottom-0 w-[52%]" style={{ y: frontY }}>
-            <motion.div
-              className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border-4 border-plum-950 shadow-2xl"
-              initial={{ opacity: 0, y: 80, rotate: 0 }}
-              animate={{ opacity: 1, y: 0, rotate: -7 }}
-              transition={{ delay: INTRO + 0.5, duration: 1.1, ease: EASE_OUT }}
+          <motion.div className="absolute start-[-4%] bottom-0 w-[52%]" style={parallax ? { y: frontY } : undefined}>
+            <div
+              className="hero-card relative aspect-[4/5] overflow-hidden rounded-[1.5rem] border-4 border-plum-950 shadow-2xl"
+              style={startAt(INTRO + 0.5)}
             >
               <Image
                 src="/images/clothing-tote.jpg"
@@ -168,21 +149,17 @@ export function Hero() {
                 sizes="(min-width: 1024px) 20vw, 45vw"
                 className="object-cover object-[70%_60%]"
               />
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Spinning "Wrapped by Opick" badge */}
-          <motion.div className="absolute end-[-2%] top-[8%] w-28 sm:w-32" style={{ y: badgeY }}>
-            <motion.div
-              className="relative aspect-square"
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ delay: INTRO + 0.8, duration: 0.9, ease: [0.34, 1.56, 0.64, 1] }}
-            >
+          {/* "Wrapped by Opick" badge. It only spins on large screens: turning it over the photo was most of the
+              graphics work on phones */}
+          <motion.div className="absolute end-[-2%] top-[8%] w-28 sm:w-32" style={parallax ? { y: badgeY } : undefined}>
+            <div className="hero-badge relative aspect-square" style={startAt(INTRO + 0.8)}>
               <div className="absolute inset-0 rounded-full bg-gold shadow-[0_20px_40px_-12px_rgb(255_185_1/0.55)]" />
               <svg
                 viewBox="0 0 100 100"
-                className="absolute inset-0 animate-spin-slow text-ink"
+                className="absolute inset-0 text-ink lg:animate-spin-slow"
                 aria-hidden
                 direction="ltr"
               >
@@ -197,7 +174,7 @@ export function Hero() {
                 </text>
               </svg>
               <OpickMark className="absolute inset-[31%] w-[38%] text-plum" />
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, type Variants } from 'motion/react';
+import { type CSSProperties } from 'react';
 import { cn } from '@/shared/lib/utils';
 
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -38,7 +39,7 @@ export function Reveal({
 }
 
 // Each line slides up from behind a mask, like the type on studio sites.
-// `animateOnMount` plays immediately (hero); otherwise it plays on scroll.
+// `animateOnMount` plays on load, in CSS so it never waits for JavaScript (hero); otherwise it plays on scroll.
 export function MaskedLines({
   lines,
   className,
@@ -52,19 +53,36 @@ export function MaskedLines({
   delay?: number;
   animateOnMount?: boolean;
 }) {
-  const trigger = animateOnMount
-    ? { initial: 'hidden', animate: 'visible' }
-    : { initial: 'hidden', whileInView: 'visible', viewport: { once: true, margin: '0px 0px -10% 0px' } };
+  // Arabic needs a taller mask: hamzas and dots reach past the line box and would be cut off
+  const mask = 'block overflow-hidden pb-[0.06em] rtl:-my-[0.2em] rtl:py-[0.2em]';
+
+  if (animateOnMount) {
+    return (
+      <span className={cn('block', className)}>
+        {lines.map((line, i) => (
+          <span key={line.text} className={mask}>
+            <span
+              className={cn('hero-line block', lineClassName, line.className)}
+              style={{ '--in': `${delay + i * 0.09}s` } as CSSProperties}
+            >
+              {line.text}
+            </span>
+          </span>
+        ))}
+      </span>
+    );
+  }
 
   return (
     <motion.span
       className={cn('block', className)}
-      {...trigger}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ staggerChildren: 0.09, delayChildren: delay }}
     >
       {lines.map(line => (
-        // Arabic needs a taller mask: hamzas and dots reach past the line box and would be cut off
-        <span key={line.text} className="block overflow-hidden pb-[0.06em] rtl:-my-[0.2em] rtl:py-[0.2em]">
+        <span key={line.text} className={mask}>
           <motion.span
             className={cn('block', lineClassName, line.className)}
             variants={{ hidden: { y: '130%' }, visible: { y: '0%' } }}
