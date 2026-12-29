@@ -7,7 +7,7 @@ import { routing } from './core/i18n/routing';
 
 const handleI18nRouting = createMiddleware(routing);
 
-// '/ar/dashboard' → { locale: 'ar', path: '/dashboard' }
+// '/en/dashboard' → { locale: 'en', path: '/dashboard' }
 // '/dashboard'    → { locale: undefined, path: '/dashboard' }
 function splitLocale(pathname: string) {
   const [, first, ...rest] = pathname.split('/');

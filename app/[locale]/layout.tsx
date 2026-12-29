@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t('description'),
     alternates: {
       canonical: locale === routing.defaultLocale ? '/' : `/${locale}`,
-      languages: { en: '/', ar: '/ar' },
+      languages: { ar: '/', en: '/en', 'x-default': '/' },
     },
     openGraph: {
       type: 'website',

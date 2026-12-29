@@ -1,5 +1,5 @@
 // Route access rules used by proxy.ts. Paths are written WITHOUT the locale
-// prefix ('/dashboard', not '/ar/dashboard').
+// prefix ('/dashboard', not '/en/dashboard').
 //
 // Every route that is not listed below is PROTECTED (requires a session).
 // A route matches itself and everything under it ('/blog' matches '/blog/post-1'),

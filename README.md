@@ -11,7 +11,7 @@ so login and a vendor dashboard can be added later without restructuring.
 ```bash
 cp .env.example .env.local   # fill in AUTH_SECRET and NEXT_PUBLIC_BASE_URL
 npm install
-npm run dev                  # http://localhost:3000 (English), /ar (Arabic)
+npm run dev                  # http://localhost:3000 (Arabic), /en (English)
 ```
 
 `AUTH_SECRET` and `NEXT_PUBLIC_BASE_URL` are required by the template's env check even though the landing page
@@ -34,7 +34,7 @@ The recap needs a free key from [Google AI Studio](https://aistudio.google.com/a
 `.env.local`, and in Vercel under Settings → Environment Variables (then redeploy). Without a key, or when the free
 quota runs out, orders still work and just don't have the recap.
 
-Everything is in English and Arabic (RTL). Animations use `motion` and `lenis` (smooth scroll), and are turned off
+Everything is in Arabic (RTL, the default) and English. Animations use `motion` and `lenis` (smooth scroll), and are turned off
 for visitors who prefer reduced motion.
 
 ## Where to change things
